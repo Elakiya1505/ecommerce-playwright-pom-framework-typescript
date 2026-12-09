@@ -21,7 +21,7 @@ export default defineConfig ({
       name: 'chrome',
       use: {
         browserName: 'chromium',
-        headless: false,
+        headless: process.env.CI ? true : false,
         screenshot: 'only-on-failure', // on, off, only-on-failure
         video: 'retain-on-failure', // on, off, retain-on-failure, on-first-retry
         trace: 'retain-on-failure', // on, off, retain-on-failure, on-first-retry
@@ -32,7 +32,7 @@ export default defineConfig ({
       name: 'firefox',
       use: {
         browserName: 'firefox',
-        headless: false,
+        headless: process.env.CI ? true : false,
         screenshot: 'only-on-failure', // on, off, only-on-failure
         video: 'retain-on-failure', // on, off, retain-on-failure, on-first-retry
         trace: 'retain-on-failure', // on, off, retain-on-failure, on-first-retry
@@ -43,7 +43,7 @@ export default defineConfig ({
       use: {
         browserName: 'chromium',
         channel: 'msedge',
-        headless: false,
+        headless: process.env.CI ? true : false,
         screenshot: 'only-on-failure', // on, off, only-on-failure
         video: 'retain-on-failure', // on, off, retain-on-failure, on-first-retry
         trace: 'retain-on-failure', // on, off, retain-on-failure, on-first-retry
@@ -54,7 +54,7 @@ export default defineConfig ({
       name: 'safari',
       use: {
         browserName: 'webkit',
-        headless: false,
+        headless: process.env.CI ? true : false,
         screenshot: 'only-on-failure', // on, off, only-on-failure
         video: 'retain-on-failure', // on, off, retain-on-failure, on-first-retry
         trace: 'retain-on-failure', // on, off, retain-on-failure, on-first-retry
